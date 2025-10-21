@@ -1,0 +1,27 @@
+@page
+@model ContosoUniversity.Pages.Students.IndexModel
+@{
+    ViewData["Title"] = "Students";
+}
+
+<h1>Students</h1>
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Last Name</th>
+        <th>First Name</th>
+        <th>Enrollment Date</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var s in Model.Students)
+    {
+        <tr>
+            <td>@s.LastName</td>
+            <td>@s.FirstMidName</td>
+            <td>@s.EnrollmentDate.ToShortDateString()</td>
+        </tr>
+    }
+    </tbody>
+</table>
